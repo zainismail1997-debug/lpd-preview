@@ -342,6 +342,19 @@ form.f .opts label{flex-direction:row!important;align-items:center;text-align:le
 @media(max-width:640px){.mgrid{grid-template-columns:1fr}}
 
 /* phase 2 pages */
+/* white header, Ailam's choice 2026-12-22 */
+.hero-logo{display:block;margin-bottom:30px}
+.hero-logo .ldp-lockup{position:relative;width:min(100%,560px);aspect-ratio:1792/877}
+.hero-logo .ldp-stage .ldp-piece,.hero-logo .ldp-final{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.hero-logo .ldp-lockup:not(.is-animating) .ldp-stage{display:none}
+@media(max-width:1100px){.hero-logo .ldp-lockup{width:min(100%,440px)}}
+header{background:#fff;border-bottom:1px solid #e3e8ef}
+.nav a,.ddb{color:#0B1220}.nav a:hover,.nav a.on{color:#1f5fd6}
+.menu-btn{color:#0B1220;border-color:#0B1220}
+header .brand img.lockup{height:92px;margin:6px 0}
+@media(max-width:1100px){header .brand img.lockup{height:76px}}
+@media(max-width:1100px){.nav.open{background:#fff;border-bottom:1px solid #e3e8ef}.nav.open .ddb{color:#0B1220}}
+@media(max-width:640px){header .brand img.lockup{height:62px;margin:4px 0}}
 .p2tx{max-width:900px}.p2tx h2{font-size:28px;margin:34px 0 12px}
 .p2btns{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:26px}
 .p2gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:46px}
