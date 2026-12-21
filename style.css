@@ -360,3 +360,25 @@ header .hdr-cta{padding:12px 18px;font-size:13px;letter-spacing:.1em;white-space
 @media(min-width:1101px){.mgrid{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:1300px){header .hdr-cta{display:none}}
 @media(prefers-reduced-motion:reduce){.p2card,.p2card:hover{transition:none;transform:none}}
+
+/* logo + home intro (approved final logo, animation.css rules) */
+.brand img.lockup{height:72px;width:auto}
+@media(max-width:1100px){.brand img.lockup{height:58px}}
+@media(max-width:640px){.brand img.lockup{height:46px}}
+.ldp-intro{position:fixed;inset:0;z-index:200;background:#F7F8FB;display:flex;align-items:center;justify-content:center;transition:opacity .7s ease}
+.ldp-intro.off{opacity:0;pointer-events:none}
+.ldp-intro .ldp-lockup{position:relative;width:min(78vw,720px);aspect-ratio:1792/877;background:none;overflow:hidden;isolation:isolate}
+.ldp-stage{position:absolute;inset:0}
+.ldp-stage .ldp-piece,.ldp-final{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ldp-piece{transform-box:view-box;transform-origin:center}
+.ldp-lockup.is-animating .ldp-piece{animation:ldp-drop .64s cubic-bezier(.18,.72,.26,1) var(--delay,0s) both;will-change:transform,opacity}
+.ldp-lockup.is-animating .ldp-piece[data-part="reflection"]{animation-name:ldp-fade}
+.ldp-lockup.is-animating .ldp-piece[data-part="product-line"],.ldp-lockup.is-animating .ldp-piece[data-part="slogan"]{animation-name:ldp-fade-rise}
+.ldp-lockup.is-animating .ldp-final{animation:ldp-resolve .25s linear 2.90s both}
+@keyframes ldp-drop{from{opacity:0;transform:translateY(-92px)}18%{opacity:1}85%{transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ldp-fade{from{opacity:0}to{opacity:1}}
+@keyframes ldp-fade-rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ldp-resolve{from{opacity:0}to{opacity:1}}
+#ldp-skip{position:absolute;right:20px;bottom:20px;font:600 13px Jost;letter-spacing:.14em;text-transform:uppercase;background:none;border:1px solid #9aa6b5;color:#0B1220;padding:10px 16px;cursor:pointer}
+#ldp-skip:focus-visible{outline:3px solid var(--blue)}
+@media(prefers-reduced-motion:reduce){.ldp-intro{display:none}}
